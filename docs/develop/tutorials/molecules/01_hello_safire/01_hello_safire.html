@@ -491,7 +491,7 @@ given all necessary inputs.</p>
 <p>In order to run a simulation, SAFIRE needs at least three inputs: A Hamiltonian, a trial wavefunction, and a job file defining all run parameters. The output of a simulation is a single HDF5 file containing the Monte Carlo samples of observables such as the energy.</p>
 <p>We will learn more about the details of all of these files in future tutorials. For this tutorial, pregenerated input files are provided together with the <code class="docutils literal notranslate"><span class="pre">*.ipynb</span></code> file.</p>
 <section id="hamiltonian-file-hamiltonian-h5">
-<h3><span class="section-number">1.2.1. </span>Hamiltonian File: <code class="docutils literal notranslate"><span class="pre">hamiltonian.h5</span></code><a class="headerlink" href="#hamiltonian-file-hamiltonian-h5" title="Link to this heading">#</a></h3>
+<span id="hamiltonian-file-hamiltonianh5"></span><h3><span class="section-number">1.2.1. </span>Hamiltonian File: <code class="docutils literal notranslate"><span class="pre">hamiltonian.h5</span></code><a class="headerlink" href="#hamiltonian-file-hamiltonian-h5" title="Link to this heading">#</a></h3>
 <p>This HDF5 file contains the second-quantized Hamiltonian <span class="math notranslate nohighlight">\(\hat{H}\)</span>.</p>
 <!-- END hello-intro -->
 <p>For this tutorial, we have supplied an HDF5 file containing the Born-Oppenheimer
@@ -502,20 +502,18 @@ in <code class="docutils literal notranslate"><span class="pre">hamiltonian.h5</
 <p>For technical details on the Hamiltonian HDF5 format, see <a class="reference internal" href="../../../user_manual.html"><span class="doc">User Manual</span></a>.</p>
 </section>
 <section id="wavefunction-file-wavefunction-h5">
-<h3><span class="section-number">1.2.2. </span>Wavefunction File: <code class="docutils literal notranslate"><span class="pre">wavefunction.h5</span></code><a class="headerlink" href="#wavefunction-file-wavefunction-h5" title="Link to this heading">#</a></h3>
+<span id="wavefunction-file-wavefunctionh5"></span><h3><span class="section-number">1.2.2. </span>Wavefunction File: <code class="docutils literal notranslate"><span class="pre">wavefunction.h5</span></code><a class="headerlink" href="#wavefunction-file-wavefunction-h5" title="Link to this heading">#</a></h3>
 <p>This HDF5 file contains the trial wavefunction, <span class="math notranslate nohighlight">\(| \Psi_\mathrm{T} \rangle\)</span>.</p>
 <!-- END hello-wavefunction -->
 <p>For this tutorial, we have supplied an HDF5 file containing the RHF
 ground state as the trial wavefunction.</p>
 <div class="math notranslate nohighlight">
-\[
-| \Psi_\mathrm{T} \rangle = | \Phi_\mathrm{RHF} \rangle
-\]</div>
+\[| \Psi_\mathrm{T} \rangle = | \Phi_\mathrm{RHF} \rangle\]</div>
 <!-- BEGIN hello-jobfile-and-running -->
 <p>For technical details on the wavefunction HDF5 format, see <a class="reference internal" href="../../../user_manual.html"><span class="doc">User Manual</span></a>.</p>
 </section>
 <section id="job-file-afqmc-json">
-<h3><span class="section-number">1.2.3. </span>Job File: <code class="docutils literal notranslate"><span class="pre">afqmc.json</span></code><a class="headerlink" href="#job-file-afqmc-json" title="Link to this heading">#</a></h3>
+<span id="job-file-afqmcjson"></span><h3><span class="section-number">1.2.3. </span>Job File: <code class="docutils literal notranslate"><span class="pre">afqmc.json</span></code><a class="headerlink" href="#job-file-afqmc-json" title="Link to this heading">#</a></h3>
 <p>The JSON job file sets AFQMC run parameters and references the locations of the Hamiltonian and trial wavefunction files. It is organized into a hierarchy of input blocks which each control specific details of the calculation.</p>
 <p><strong>For now, we focus on the <code class="docutils literal notranslate"><span class="pre">wavefunction</span></code> and <code class="docutils literal notranslate"><span class="pre">hamiltonian</span></code> blocks.</strong></p>
 <p>The <code class="docutils literal notranslate"><span class="pre">wavefunction</span></code> input block is used to tell SAFIRE where to find the HDF5 file containing the trial wavefunction.

@@ -473,9 +473,7 @@
 <h2><span class="section-number">4.1. </span>Example: Standard Hubbard Model<a class="headerlink" href="#example-standard-hubbard-model" title="Link to this heading">#</a></h2>
 <p>Below, we construct a Hubbard model on a 4×4 square lattice.</p>
 <div class="math notranslate nohighlight">
-\[
-\hat{H} = - t \sum_{\langle i,j \rangle,\sigma} \hat{c}^\dagger_{i\sigma} \hat{c}_{j\sigma} + \text{h. c.} + U \sum_i \hat{n}_{i\uparrow} \hat{n}_{i\downarrow}
-\]</div>
+\[\hat{H} = - t \sum_{\langle i,j \rangle,\sigma} \hat{c}^\dagger_{i\sigma} \hat{c}_{j\sigma} + \text{h. c.} + U \sum_i \hat{n}_{i\uparrow} \hat{n}_{i\downarrow}\]</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># create scratch directory in notebook path</span>
@@ -531,7 +529,7 @@ all of them. We will not repeat this below.</p>
 <section id="adding-more-terms-to-the-hamiltonian">
 <h2><span class="section-number">4.3. </span>Adding More Terms to the Hamiltonian<a class="headerlink" href="#adding-more-terms-to-the-hamiltonian" title="Link to this heading">#</a></h2>
 <section id="n-text-th-nearest-neighbor-hopping">
-<h3><span class="section-number">4.3.1. </span><span class="math notranslate nohighlight">\(n^\text{th}\)</span>-Nearest Neighbor Hopping<a class="headerlink" href="#n-text-th-nearest-neighbor-hopping" title="Link to this heading">#</a></h3>
+<span id="-nearest-neighbor-hopping"></span><h3><span class="section-number">4.3.1. </span><span class="math notranslate nohighlight">\(n^\text{th}\)</span>-Nearest Neighbor Hopping<a class="headerlink" href="#n-text-th-nearest-neighbor-hopping" title="Link to this heading">#</a></h3>
 <p>Nearest-neighbor hopping with <span class="math notranslate nohighlight">\(t = 1\)</span> is included by default; <code class="docutils literal notranslate"><span class="pre">t=None</span></code> turns it off.
 <a class="reference internal" href="../../../safiretools/safiretools.html#safiretools.LatticeHamiltonian.from_lattice" title="safiretools.LatticeHamiltonian.from_lattice"><code class="xref py py-meth docutils literal notranslate"><span class="pre">safiretools.LatticeHamiltonian.from_lattice()</span></code></a> supports higher-order hoppings by passing a list for <code class="docutils literal notranslate"><span class="pre">t</span></code>.</p>
 <div class="cell docutils container">
@@ -559,9 +557,7 @@ all of them. We will not repeat this below.</p>
 <h3><span class="section-number">4.3.2. </span>On-Site Energy<a class="headerlink" href="#on-site-energy" title="Link to this heading">#</a></h3>
 <p>An on-site energy,</p>
 <div class="math notranslate nohighlight">
-\[
-\hat{H}_\epsilon = \epsilon \sum_{i\sigma} \hat{n}_{i\sigma},
-\]</div>
+\[\hat{H}_\epsilon = \epsilon \sum_{i\sigma} \hat{n}_{i\sigma},\]</div>
 <p>is added with the <code class="docutils literal notranslate"><span class="pre">epsilon</span></code> argument. For example, a chemical potential <span class="math notranslate nohighlight">\(\mu\)</span> corresponds to <code class="docutils literal notranslate"><span class="pre">epsilon=-μ</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -580,9 +576,7 @@ all of them. We will not repeat this below.</p>
 <h3><span class="section-number">4.3.3. </span>On-Site Hubbard U<a class="headerlink" href="#on-site-hubbard-u" title="Link to this heading">#</a></h3>
 <p>A Hubbard <span class="math notranslate nohighlight">\(U\)</span> interaction,</p>
 <div class="math notranslate nohighlight">
-\[
-\hat{H}_U =  \sum_{i} U_{i} \hat{n}_{i\uparrow} \hat{n}_{i\downarrow},
-\]</div>
+\[\hat{H}_U =  \sum_{i} U_{i} \hat{n}_{i\uparrow} \hat{n}_{i\downarrow},\]</div>
 <p>is added using the <code class="docutils literal notranslate"><span class="pre">U</span></code> argument, as we have seen previously. By passing a list with one entry per site, we can make <span class="math notranslate nohighlight">\(U_i\)</span> site dependent.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -613,9 +607,7 @@ all of them. We will not repeat this below.</p>
 <h3><span class="section-number">4.3.4. </span>Density-Density Interaction<a class="headerlink" href="#density-density-interaction" title="Link to this heading">#</a></h3>
 <p>SAFIRE also supports density-density interactions between opposite spins on different sites,</p>
 <div class="math notranslate nohighlight">
-\[
-\hat{H}_{U^{(1)}} = \sum_{n} U^{(1)}_n \sum_{\langle i,j \rangle^n} (\hat{n}_{i\uparrow} \hat{n}_{j\downarrow} + \hat{n}_{i\downarrow} \hat{n}_{j\uparrow} ),
-\]</div>
+\[\hat{H}_{U^{(1)}} = \sum_{n} U^{(1)}_n \sum_{\langle i,j \rangle^n} (\hat{n}_{i\uparrow} \hat{n}_{j\downarrow} + \hat{n}_{i\downarrow} \hat{n}_{j\uparrow} ),\]</div>
 <p>where <span class="math notranslate nohighlight">\(\langle i,j \rangle^n\)</span> runs over each pair of <span class="math notranslate nohighlight">\(n^\text{th}\)</span>-order neighbors once, the <span class="math notranslate nohighlight">\(i&lt;j\)</span> of <a class="reference internal" href="../../../user_manual/hamiltonians.html#lattice-model-hamiltonian"><span class="std std-ref">Lattice Model Hamiltonian</span></a>.
 The <code class="docutils literal notranslate"><span class="pre">U1</span></code> argument takes a list <span class="math notranslate nohighlight">\([U^{(1)}_0, U^{(1)}_1, \dots]\)</span> whose index is the neighbor order <span class="math notranslate nohighlight">\(n\)</span>, <em>starting at <span class="math notranslate nohighlight">\(n = 0\)</span></em>, the on-site term.
 With a single band, the on-site term is the Hubbard <span class="math notranslate nohighlight">\(U\)</span> and <code class="docutils literal notranslate"><span class="pre">from_lattice</span></code> rejects a nonzero <span class="math notranslate nohighlight">\(U^{(1)}_0\)</span>, so a nearest-neighbor interaction is <code class="docutils literal notranslate"><span class="pre">U1=[0.0,</span> <span class="pre">0.5]</span></code>. Zero entries are skipped.</p>
@@ -624,23 +616,19 @@ With a single band, the on-site term is the Hubbard <span class="math notranslat
 <h3><span class="section-number">4.3.5. </span>Spin-Spin Interaction<a class="headerlink" href="#spin-spin-interaction" title="Link to this heading">#</a></h3>
 <p>The spin-spin interaction between equal spins,</p>
 <div class="math notranslate nohighlight">
-\[
-\hat{H}_{U^{(2)}} = \sum_{n} U^{(2)}_n \sum_{\langle i,j \rangle^n} (\hat{n}_{i\uparrow} \hat{n}_{j\uparrow} + \hat{n}_{i\downarrow} \hat{n}_{j\downarrow} ),
-\]</div>
+\[\hat{H}_{U^{(2)}} = \sum_{n} U^{(2)}_n \sum_{\langle i,j \rangle^n} (\hat{n}_{i\uparrow} \hat{n}_{j\uparrow} + \hat{n}_{i\downarrow} \hat{n}_{j\downarrow} ),\]</div>
 <p>is set by the <code class="docutils literal notranslate"><span class="pre">U2</span></code> argument, with the same input conventions as <code class="docutils literal notranslate"><span class="pre">U1</span></code>.</p>
 </section>
 <section id="hund-s-j">
-<h3><span class="section-number">4.3.6. </span>Hund’s J<a class="headerlink" href="#hund-s-j" title="Link to this heading">#</a></h3>
+<span id="hunds-j"></span><h3><span class="section-number">4.3.6. </span>Hund’s J<a class="headerlink" href="#hund-s-j" title="Link to this heading">#</a></h3>
 <p>The Hund’s coupling,</p>
 <div class="math notranslate nohighlight">
-\[
-\hat{H}_J = \sum_{n} J_n \sum_{\langle i,j \rangle^n} (
+\[\hat{H}_J = \sum_{n} J_n \sum_{\langle i,j \rangle^n} (
      \hat{c}^\dagger_{i\uparrow}\hat{c}^\dagger_{j\downarrow}\hat{c}_{i\downarrow}\hat{c}_{j\uparrow}
      +\hat{c}^\dagger_{i\uparrow}\hat{c}^\dagger_{i\downarrow}\hat{c}_{j\downarrow}\hat{c}_{j\uparrow}
      +\hat{c}^\dagger_{j\uparrow}\hat{c}^\dagger_{i\downarrow}\hat{c}_{j\downarrow}\hat{c}_{i\uparrow}
      +\hat{c}^\dagger_{j\uparrow}\hat{c}^\dagger_{j\downarrow}\hat{c}_{i\downarrow}\hat{c}_{i\uparrow}
-     ),
-\]</div>
+     ),\]</div>
 <p>is set by the <code class="docutils literal notranslate"><span class="pre">J</span></code> argument, again with the same input conventions as <code class="docutils literal notranslate"><span class="pre">U1</span></code>.
 It is mostly used between the bands of one site, see Multiband Models below.</p>
 </section>
@@ -648,14 +636,10 @@ It is mostly used between the bands of one site, see Multiband Models below.</p>
 <h3><span class="section-number">4.3.7. </span>Extended Hubbard V<a class="headerlink" href="#extended-hubbard-v" title="Link to this heading">#</a></h3>
 <p>The extended Hubbard interaction,</p>
 <div class="math notranslate nohighlight">
-\[
-\hat{H}_V = \sum_{n} V_n \sum_{\langle i,j \rangle^n} \hat{n}_i \hat{n}_j, \qquad \hat{n}_i = \hat{n}_{i\uparrow} + \hat{n}_{i\downarrow},
-\]</div>
+\[\hat{H}_V = \sum_{n} V_n \sum_{\langle i,j \rangle^n} \hat{n}_i \hat{n}_j, \qquad \hat{n}_i = \hat{n}_{i\uparrow} + \hat{n}_{i\downarrow},\]</div>
 <p>is the sum of a density-density and a spin-spin interaction of equal strength,</p>
 <div class="math notranslate nohighlight">
-\[
-\hat{H}_V = \hat{H}_{U^{(1)}}[U^{(1)} = V] + \hat{H}_{U^{(2)}}[U^{(2)} = V].
-\]</div>
+\[\hat{H}_V = \hat{H}_{U^{(1)}}[U^{(1)} = V] + \hat{H}_{U^{(2)}}[U^{(2)} = V].\]</div>
 <p>The <code class="docutils literal notranslate"><span class="pre">V</span></code> argument takes a scalar for nearest neighbors or a list <span class="math notranslate nohighlight">\([V_1, V_2, \dots]\)</span> whose index starts at <span class="math notranslate nohighlight">\(n = 1\)</span>.</p>
 </section>
 <section id="example-extended-hubbard-model">
@@ -675,9 +659,7 @@ It is mostly used between the bands of one site, see Multiband Models below.</p>
 <h3><span class="section-number">4.3.9. </span>Rashba Spin-Orbit Coupling<a class="headerlink" href="#rashba-spin-orbit-coupling" title="Link to this heading">#</a></h3>
 <p>Rashba spin-orbit coupling,</p>
 <div class="math notranslate nohighlight">
-\[
-\hat{H}_\mathrm{R} = i \lambda_\mathrm{R} \sum_{n} t_n \sum_{(i,j)^n} \sum_{\sigma\sigma'} (\vec{\sigma} \times \vec{r}_{ij})_z^{\sigma\sigma'} \hat{c}^\dagger_{i\sigma} \hat{c}_{j\sigma'},
-\]</div>
+\[\hat{H}_\mathrm{R} = i \lambda_\mathrm{R} \sum_{n} t_n \sum_{(i,j)^n} \sum_{\sigma\sigma'} (\vec{\sigma} \times \vec{r}_{ij})_z^{\sigma\sigma'} \hat{c}^\dagger_{i\sigma} \hat{c}_{j\sigma'},\]</div>
 <p>where <span class="math notranslate nohighlight">\(\vec{\sigma}\)</span> is the vector of Pauli matrices, <span class="math notranslate nohighlight">\(\vec{r}_{ij}\)</span> is the displacement from site <span class="math notranslate nohighlight">\(i\)</span> to site <span class="math notranslate nohighlight">\(j\)</span>, <span class="math notranslate nohighlight">\(t_n\)</span> is the <span class="math notranslate nohighlight">\(n^\text{th}\)</span>-order hopping, and <span class="math notranslate nohighlight">\((i,j)^n\)</span> runs over both orderings of each pair of <span class="math notranslate nohighlight">\(n^\text{th}\)</span>-order neighbors,
 is added with the <code class="docutils literal notranslate"><span class="pre">rashba_lambda</span></code> argument. Currently Rashba Spin-Orbit coupling is only tested for 1-band models.
 Because the Rashba term flips spins, the one-body matrix becomes a <span class="math notranslate nohighlight">\((2 N_\text{sites}, 2 N_\text{sites})\)</span> spinor matrix whose off-diagonal blocks couple up and down spins.</p>
@@ -741,9 +723,7 @@ Its rows and columns are the site indices <span class="math notranslate nohighli
 </ul>
 <p>Below, we add a staggered potential,</p>
 <div class="math notranslate nohighlight">
-\[
-\hat{H}_\Delta = \Delta \sum_{i\sigma} (-1)^{x_i + y_i} \hat{n}_{i\sigma},
-\]</div>
+\[\hat{H}_\Delta = \Delta \sum_{i\sigma} (-1)^{x_i + y_i} \hat{n}_{i\sigma},\]</div>
 <p>where <span class="math notranslate nohighlight">\((x_i, y_i)\)</span> is the position of site <span class="math notranslate nohighlight">\(i\)</span>. With <span class="math notranslate nohighlight">\(\Delta = 0.5\)</span>, this is the ionic Hubbard model.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -780,32 +760,24 @@ Each argument above extends to bands as follows.</p>
 <h3><span class="section-number">4.4.1. </span>One-Body Terms<a class="headerlink" href="#one-body-terms" title="Link to this heading">#</a></h3>
 <p>A scalar <code class="docutils literal notranslate"><span class="pre">t</span></code> corresponds to <span class="math notranslate nohighlight">\(t_{mp} = t \delta_{mp}\)</span>, i.e. uniform band-diagonal hopping. An <span class="math notranslate nohighlight">\(n_\text{bands} \times n_\text{bands}\)</span> matrix <span class="math notranslate nohighlight">\(t_{mp}\)</span> also hops between bands on neighboring sites,</p>
 <div class="math notranslate nohighlight">
-\[
-\hat{H}_t = -\sum_{\langle i,j \rangle} \sum_{mp\sigma} t_{mp}\, \hat{c}^\dagger_{im\sigma} \hat{c}_{jp\sigma} + \text{h. c.},
-\]</div>
+\[\hat{H}_t = -\sum_{\langle i,j \rangle} \sum_{mp\sigma} t_{mp}\, \hat{c}^\dagger_{im\sigma} \hat{c}_{jp\sigma} + \text{h. c.},\]</div>
 <p>and a list of such matrices gives higher-order neighbors as before. Hopping never couples bands on the same site; that is the job of <code class="docutils literal notranslate"><span class="pre">epsilon</span></code>.
 A scalar <code class="docutils literal notranslate"><span class="pre">epsilon</span></code> is the same on-site energy for every band. A Hermitian <span class="math notranslate nohighlight">\(n_\text{bands} \times n_\text{bands}\)</span> matrix <span class="math notranslate nohighlight">\(\epsilon_{mp}\)</span> holds band energies on its diagonal and on-site hybridization off it,</p>
 <div class="math notranslate nohighlight">
-\[
-\hat{H}_\epsilon = \sum_{i} \sum_{mp\sigma} \epsilon_{mp}\, \hat{c}^\dagger_{im\sigma} \hat{c}_{ip\sigma}.
-\]</div>
+\[\hat{H}_\epsilon = \sum_{i} \sum_{mp\sigma} \epsilon_{mp}\, \hat{c}^\dagger_{im\sigma} \hat{c}_{ip\sigma}.\]</div>
 </section>
 <section id="id1">
-<h3><span class="section-number">4.4.2. </span>On-Site Hubbard U<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<span id="on-site-hubbard-u-1"></span><h3><span class="section-number">4.4.2. </span>On-Site Hubbard U<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
 <p>A list of length <span class="math notranslate nohighlight">\(n_\text{bands}\)</span> gives a band-dependent <span class="math notranslate nohighlight">\(U_m\)</span> that is uniform across sites,</p>
 <div class="math notranslate nohighlight">
-\[
-\hat{H}_U = \sum_{i} \sum_{m} U_m \hat{n}_{im\uparrow} \hat{n}_{im\downarrow}.
-\]</div>
+\[\hat{H}_U = \sum_{i} \sum_{m} U_m \hat{n}_{im\uparrow} \hat{n}_{im\downarrow}.\]</div>
 <p>If <span class="math notranslate nohighlight">\(n_\text{bands} = n_\text{sites}\)</span>, a list is read as band-dependent.</p>
 </section>
 <section id="interband-interactions">
 <h3><span class="section-number">4.4.3. </span>Interband Interactions<a class="headerlink" href="#interband-interactions" title="Link to this heading">#</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">U1</span></code>, <code class="docutils literal notranslate"><span class="pre">U2</span></code> and <code class="docutils literal notranslate"><span class="pre">J</span></code> share one convention. For each neighbor order <span class="math notranslate nohighlight">\(n\)</span>, starting at <span class="math notranslate nohighlight">\(n = 0\)</span>, the amplitude is either a scalar or an <span class="math notranslate nohighlight">\(n_\text{bands} \times n_\text{bands}\)</span> matrix. For <code class="docutils literal notranslate"><span class="pre">U1</span></code>,</p>
 <div class="math notranslate nohighlight">
-\[
-\hat{H}_{U^{(1)}} = \sum_{n} \sum_{\langle i,j \rangle^n} \sum_{mp} U^{(1)}_{n,mp} (\hat{n}_{im\uparrow} \hat{n}_{jp\downarrow} + \hat{n}_{im\downarrow} \hat{n}_{jp\uparrow} ),
-\]</div>
+\[\hat{H}_{U^{(1)}} = \sum_{n} \sum_{\langle i,j \rangle^n} \sum_{mp} U^{(1)}_{n,mp} (\hat{n}_{im\uparrow} \hat{n}_{jp\downarrow} + \hat{n}_{im\downarrow} \hat{n}_{jp\uparrow} ),\]</div>
 <p>where <span class="math notranslate nohighlight">\(\langle i,j \rangle^0\)</span> means <span class="math notranslate nohighlight">\(i = j\)</span>, and <code class="docutils literal notranslate"><span class="pre">U2</span></code> and <code class="docutils literal notranslate"><span class="pre">J</span></code> follow the same pattern. With several bands, the on-site term <span class="math notranslate nohighlight">\(n = 0\)</span> is allowed, and a scalar is accepted directly, so <code class="docutils literal notranslate"><span class="pre">U1=1.5</span></code> is a uniform on-site interband interaction.</p>
 <ul class="simple">
 <li><p>On-site (<span class="math notranslate nohighlight">\(n = 0\)</span>), each pair of bands interacts once, so only <span class="math notranslate nohighlight">\(m &lt; p\)</span> enters; a scalar fills all pairs <span class="math notranslate nohighlight">\(m &lt; p\)</span>. A matrix should only set its upper triangle: SAFIRE ignores the lower triangle, and the diagonal is ignored for <code class="docutils literal notranslate"><span class="pre">U2</span></code> and <code class="docutils literal notranslate"><span class="pre">J</span></code> but added to the Hubbard <span class="math notranslate nohighlight">\(U\)</span> for <code class="docutils literal notranslate"><span class="pre">U1</span></code>. The interaction within one band is the Hubbard <span class="math notranslate nohighlight">\(U\)</span>.</p></li>
@@ -820,7 +792,7 @@ A scalar <code class="docutils literal notranslate"><span class="pre">epsilon</s
 </div>
 </section>
 <section id="id2">
-<h3><span class="section-number">4.4.4. </span>Extended Hubbard V<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<span id="extended-hubbard-v-1"></span><h3><span class="section-number">4.4.4. </span>Extended Hubbard V<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">V</span></code> takes a scalar or an <span class="math notranslate nohighlight">\(n_\text{bands} \times n_\text{bands}\)</span> matrix <span class="math notranslate nohighlight">\(V_{mp}\)</span> per neighbor order, starting at <span class="math notranslate nohighlight">\(n = 1\)</span>, like the intersite part of <code class="docutils literal notranslate"><span class="pre">U1</span></code>.</p>
 </section>
 <section id="example-band-dependent-u">

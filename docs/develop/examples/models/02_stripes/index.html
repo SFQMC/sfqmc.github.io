@@ -537,14 +537,12 @@ DOI: https://doi.org/10.1103/PhysRevResearch.4.013239</p>
 </div>
 <p>The Hamiltonian will be simple,</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{aligned}
+\[\begin{split}\begin{aligned}
 H &amp;= H_t + H_U + H_\text{pin} \\
 H_t &amp;= -t \sum_{\langle i j\rangle \sigma} \left(c^\dagger_{i\sigma} c_{j\sigma} + \mathrm{h.c.}\right) \\
 H_U &amp;= U\sum_i n_{i\uparrow}n_{i\downarrow}\\
 H_\text{pin} &amp;= \sum_{i\in \text{edge}} (-1)^{i_x+i_y} h_i S^z_i
-\end{aligned}
-\end{split}\]</div>
+\end{aligned}\end{split}\]</div>
 <p>where <code class="docutils literal notranslate"><span class="pre">PinningField.afm</span></code> adds the edge pinning. We’ll assume <span class="math notranslate nohighlight">\(t=1\)</span> and <span class="math notranslate nohighlight">\(h_i=0.5\)</span>, just like in the paper.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -900,7 +898,7 @@ Despite the difference between DMRG and AFQMC being on average 0.01, there is a 
 <section id="your-turn">
 <h2><span class="section-number">2.5. </span>Your Turn<a class="headerlink" href="#your-turn" title="Link to this heading">#</a></h2>
 <section id="part-1-recreate-fig-1">
-<h3><span class="section-number">2.5.1. </span>Part 1 – Recreate Fig. 1<a class="headerlink" href="#part-1-recreate-fig-1" title="Link to this heading">#</a></h3>
+<span id="part-1--recreate-fig-1"></span><h3><span class="section-number">2.5.1. </span>Part 1 – Recreate Fig. 1<a class="headerlink" href="#part-1-recreate-fig-1" title="Link to this heading">#</a></h3>
 <p><img alt="" src="../../../_images/fig1.png" /></p>
 <p>Let’s recreate Fig. 1 of Xu et al. [1] by changing</p>
 <ul class="simple">
@@ -910,7 +908,7 @@ Despite the difference between DMRG and AFQMC being on average 0.01, there is a 
 </ul>
 </section>
 <section id="part-2-try-different-settings">
-<h3><span class="section-number">2.5.2. </span>Part 2 – Try Different Settings<a class="headerlink" href="#part-2-try-different-settings" title="Link to this heading">#</a></h3>
+<span id="part-2--try-different-settings"></span><h3><span class="section-number">2.5.2. </span>Part 2 – Try Different Settings<a class="headerlink" href="#part-2-try-different-settings" title="Link to this heading">#</a></h3>
 <p>Let’s use this as a testbed to explore how AFQMC responds to different settings. Some questions to consider:</p>
 <ul class="simple">
 <li><p>Use <span class="math notranslate nohighlight">\(U_\text{eff} = U\)</span>, the bare <span class="math notranslate nohighlight">\(U\)</span> Hartree-Fock trial. How does the quality of the results change?</p></li>

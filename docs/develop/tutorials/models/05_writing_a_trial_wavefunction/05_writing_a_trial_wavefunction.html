@@ -493,28 +493,22 @@ Become acquainted with how to write a trial wavefunction to the SAFIRE HDF5 form
 <h2><span class="section-number">5.3. </span>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
 <p>In general, the trial wavefunction in AFQMC is a linear combination of Slater determinants,</p>
 <div class="math notranslate nohighlight">
-\[
-|\Psi_\mathrm{T} \rangle = \sum^{N_\mathrm{det}}_n C_n | \Phi_n \rangle,
-\]</div>
+\[|\Psi_\mathrm{T} \rangle = \sum^{N_\mathrm{det}}_n C_n | \Phi_n \rangle,\]</div>
 <p>where <span class="math notranslate nohighlight">\(C_n\)</span> are complex-valued coefficients, and <span class="math notranslate nohighlight">\(|\Phi_n\rangle\)</span> are Slater determinants which are not necessarily
 orthogonal to each other. Each Slater determinant consists of some set of single-particle orbitals, <span class="math notranslate nohighlight">\(\{ \psi_p \}\)</span>, such that,
 <div class="math notranslate nohighlight">
-\[
-\psi_{p} = \sum_i \bar{C}_{ip} \phi_i,
-\]</div>
+\[\psi_{p} = \sum_i \bar{C}_{ip} \phi_i,\]</div>
 
 where <span class="math notranslate nohighlight">\(\{\phi_i\}\)</span> are the chosen orthonormal basis
 set orbitals.
 Slater determinants can either be represented explicitly as a Slater matrix,</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-\Phi ≐ \begin{bmatrix}
+\[\begin{split}\Phi ≐ \begin{bmatrix}
     \bar{C}_{00} &amp;\bar{C}_{01} &amp; \bar{C}_{02} &amp; \dots  &amp; \bar{C}_{0,N-1} \\
     \bar{C}_{10} &amp; \bar{C}_{11} &amp; \bar{C}_{12} &amp; \dots  &amp; \bar{C}_{1,N-1} \\
     \vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
     \bar{C}_{M-1,0} &amp; \bar{C}_{M-1,1} &amp; \bar{C}_{M-1,2} &amp; \dots  &amp; \bar{C}_{M-1,N-1}
-\end{bmatrix},
-\end{split}\]</div>
+\end{bmatrix},\end{split}\]</div>
 <p>where <span class="math notranslate nohighlight">\(M,N\)</span> are the number of basis functions and electrons, respectively,
 or in terms of an <em>occupation vector</em>, which is simply a list of orbital indices which should be occupied.</p>
 <p>SAFIRE implements two basic types of trial wavefunction.</p>

@@ -466,7 +466,7 @@
                   
   <p class="notebook-download"><a class="reference external" href="03_nitrogen_dimer_pec.zip">Download this notebook (.ipynb + data files)</a></p>
 <section class="tex2jax_ignore mathjax_ignore" id="n2-molecule-bond-stretching-and-multi-slater-trial-wavefunctions">
-<h1><span class="section-number">3. </span>N₂ Molecule: Bond Stretching and Multi-Slater Trial Wavefunctions<a class="headerlink" href="#n2-molecule-bond-stretching-and-multi-slater-trial-wavefunctions" title="Link to this heading">#</a></h1>
+<span id="n₂-molecule-bond-stretching-and-multi-slater-trial-wavefunctions"></span><h1><span class="section-number">3. </span>N₂ Molecule: Bond Stretching and Multi-Slater Trial Wavefunctions<a class="headerlink" href="#n2-molecule-bond-stretching-and-multi-slater-trial-wavefunctions" title="Link to this heading">#</a></h1>
 <p><b>Goal:</b>
 This example demonstrates how to compute the potential energy curve (PEC) of a diatomic molecule
 using an appropriate trial wavefunction.</p>
@@ -517,9 +517,7 @@ AFQMC with a CASSCF(12o,6e) trial wavefunction outperforms both CCSD(T) and CCSD
 <h2><span class="section-number">3.4. </span>Converging AFQMC in the Quality of the Trial Wavefunction<a class="headerlink" href="#converging-afqmc-in-the-quality-of-the-trial-wavefunction" title="Link to this heading">#</a></h2>
 <p>As we saw in <a class="reference internal" href="../02_B_atom_SHCI_trial_wfn/06_SHCI_trial_wavefunction.html"><span class="doc">B Atom – Semistochastic Heat-Bath CI (SHCI) Trial Wavefunction</span></a>, AFQMC trial wavefunctions are typically multi-Slater determinant expansions of the form form</p>
 <div class="math notranslate nohighlight">
-\[
-| \Psi_\mathrm{T} \rangle = \sum_n^{N_\mathrm{det}} C_{n} | \Phi_n \rangle,
-\]</div>
+\[| \Psi_\mathrm{T} \rangle = \sum_n^{N_\mathrm{det}} C_{n} | \Phi_n \rangle,\]</div>
 <p>where <span class="math notranslate nohighlight">\( C_{n} \)</span> are CI coefficients,
 and <span class="math notranslate nohighlight">\(| \Phi_n \rangle\)</span> are Slater determinants.
 Typically, CI trial wavefunctions are truncated CASSCF or selected CI (SCI) wavefunctions.</p>
@@ -555,9 +553,7 @@ This allows us to reuse the same wavefunction file while controlling the trial w
 <p>We will now setup an AFQMC calculation. As you should now be familiar with from previous tutorials, we will need to choose an orthonormal orbital basis to work within.
 Since we will be using CASSCF trial wavefunctions, it is convenient to use the set of optimized CASSCF orbitals,
 <div class="math notranslate nohighlight">
-\[
-\phi_i (\vec{r}) = \sum_μ C_{\mu i} g_{\mu} (\vec{r}),
-\]</div>
+\[\phi_i (\vec{r}) = \sum_μ C_{\mu i} g_{\mu} (\vec{r}),\]</div>
 
 as a basis.</p>
 <p><b>Run the code block below in order to run CASSCF in PySCF</b>
@@ -632,7 +628,7 @@ file that already holds the trial wavefunction.</p>
 </div>
 </div>
 <section id="id1">
-<h3><span class="section-number">3.5.1. </span>Checkpoint<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<span id="checkpoint-1"></span><h3><span class="section-number">3.5.1. </span>Checkpoint<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
 <p>In addition to the trial wavefunction HDF5 file from before, you should also now have a Hamiltonian HDF5 file. We saved both the trial wavefunction and the Hamiltonian into a file called <code class="docutils literal notranslate"><span class="pre">afqmc.h5</span></code>, but you can use whatever file name(s) you would like. Simply update the code blocks based on your filenames.</p>
 </section>
 <section id="run-safire">
@@ -734,7 +730,7 @@ Note: This might take some time. You might want to run this on a computing clust
 </div>
 </section>
 <section id="plot-e-mathrm-afqmc-vs-n-mathrm-det">
-<h3><span class="section-number">3.5.3. </span>Plot <span class="math notranslate nohighlight">\(E_\mathrm{AFQMC}\)</span> vs <span class="math notranslate nohighlight">\(N_\mathrm{det}\)</span><a class="headerlink" href="#plot-e-mathrm-afqmc-vs-n-mathrm-det" title="Link to this heading">#</a></h3>
+<span id="plot--vs-"></span><h3><span class="section-number">3.5.3. </span>Plot <span class="math notranslate nohighlight">\(E_\mathrm{AFQMC}\)</span> vs <span class="math notranslate nohighlight">\(N_\mathrm{det}\)</span><a class="headerlink" href="#plot-e-mathrm-afqmc-vs-n-mathrm-det" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># plot the results</span>
@@ -759,7 +755,7 @@ Now, we can automate the calculation of the PEC using this value for <span class
 </section>
 </section>
 <section id="automating-the-computation-of-the-pec-using-python-safiretools">
-<h2><span class="section-number">3.6. </span>Automating the Computation of the PEC Using Python / safiretools<a class="headerlink" href="#automating-the-computation-of-the-pec-using-python-safiretools" title="Link to this heading">#</a></h2>
+<span id="automating-the-computation-of-the-pec-using-python--safiretools"></span><h2><span class="section-number">3.6. </span>Automating the Computation of the PEC Using Python / safiretools<a class="headerlink" href="#automating-the-computation-of-the-pec-using-python-safiretools" title="Link to this heading">#</a></h2>
 <p>Now that we have converged <span class="math notranslate nohighlight">\(E_\mathrm{AFQMC}\)</span> in <span class="math notranslate nohighlight">\(N_\mathrm{det}\)</span>, we are ready to compute the PEC.
 In the code block below, we have included a function that performs all of the steps that we have already performed (excluding converging <span class="math notranslate nohighlight">\(E_\mathrm{AFQMC}\)</span> in <span class="math notranslate nohighlight">\(N_\mathrm{det}\)</span>) given a value of the <span class="math notranslate nohighlight">\(N_2\)</span> bond length, <span class="math notranslate nohighlight">\(\delta_\mathrm{N-N}\)</span>.</p>
 <p>Specifically, given <span class="math notranslate nohighlight">\(\delta_\mathrm{N-N}\)</span> and <code class="docutils literal notranslate"><span class="pre">ndets_to_read</span></code>, the function automates:</p>

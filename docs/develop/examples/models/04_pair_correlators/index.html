@@ -480,22 +480,16 @@ At the end of this tutorial, you will know how to measure pair correlation funct
 <h2><span class="section-number">4.2. </span>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
 <p>By pair correlation functions, we mean the singlet pair correlation functions</p>
 <div class="math notranslate nohighlight">
-\[
-\mathtt{PairCorr/}\alpha\mathtt{\_}\beta[i, j] = \langle \Delta^\dagger_{i,\alpha} \Delta_{j,\beta} \rangle
-\]</div>
+\[\mathtt{PairCorr/}\alpha\mathtt{\_}\beta[i, j] = \langle \Delta^\dagger_{i,\alpha} \Delta_{j,\beta} \rangle\]</div>
 <p>between the pair creation and annihilation operators</p>
 <div class="math notranslate nohighlight">
-\[
-\Delta^\dagger_{i,\alpha} = \frac{1}{\sqrt{2}} \left(c^{\dagger}_{i\uparrow} c^{\dagger}_{\bar{i}_\alpha \downarrow} -  c^{\dagger}_{i\downarrow} c^{\dagger}_{\bar{i}_\alpha \uparrow} \right), \qquad
-\Delta_{j,\beta} = \frac{1}{\sqrt{2}} \left( c_{\bar{j}_\beta\downarrow} c_{j \uparrow}  - c_{\bar{j}_\beta \uparrow} c_{j \downarrow} \right).
-\]</div>
+\[\Delta^\dagger_{i,\alpha} = \frac{1}{\sqrt{2}} \left(c^{\dagger}_{i\uparrow} c^{\dagger}_{\bar{i}_\alpha \downarrow} -  c^{\dagger}_{i\downarrow} c^{\dagger}_{\bar{i}_\alpha \uparrow} \right), \qquad
+\Delta_{j,\beta} = \frac{1}{\sqrt{2}} \left( c_{\bar{j}_\beta\downarrow} c_{j \uparrow}  - c_{\bar{j}_\beta \uparrow} c_{j \downarrow} \right).\]</div>
 <p>Here <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span> are orbitals, and <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> are <em>pair maps</em> that assign every orbital <span class="math notranslate nohighlight">\(i\)</span> a partner orbital <span class="math notranslate nohighlight">\(\bar{i}_\alpha\)</span>.
 On a lattice, a pair map typically pairs each site with its neighbor at a fixed offset such as <span class="math notranslate nohighlight">\(+x\)</span>, and the pair map <span class="math notranslate nohighlight">\(\bar{i}_\alpha = i\)</span> gives on-site (s-wave) pairs.
 Written out, the pair correlation function is</p>
 <div class="math notranslate nohighlight">
-\[
-\mathtt{PairCorr/}\alpha\mathtt{\_}\beta[i, j] = \frac{1}{2} \left\langle \left(c^{\dagger}_{i\uparrow} c^{\dagger}_{\bar{i}_\alpha \downarrow} -  c^{\dagger}_{i\downarrow} c^{\dagger}_{\bar{i}_\alpha \uparrow} \right) \left( c_{\bar{j}_\beta\downarrow} c_{j \uparrow}  - c_{\bar{j}_\beta \uparrow} c_{j \downarrow} \right) \right\rangle.
-\]</div>
+\[\mathtt{PairCorr/}\alpha\mathtt{\_}\beta[i, j] = \frac{1}{2} \left\langle \left(c^{\dagger}_{i\uparrow} c^{\dagger}_{\bar{i}_\alpha \downarrow} -  c^{\dagger}_{i\downarrow} c^{\dagger}_{\bar{i}_\alpha \uparrow} \right) \left( c_{\bar{j}_\beta\downarrow} c_{j \uparrow}  - c_{\bar{j}_\beta \uparrow} c_{j \downarrow} \right) \right\rangle.\]</div>
 <p>SAFIRE reads the pair maps from the HDF5 input file.
 It measures every pair map saved in the group the JSON job file points to, so a subset of pair maps is selected by saving it to a group of its own.
 We will explore this in more detail below.</p>

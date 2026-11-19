@@ -466,15 +466,13 @@
                   
   <p class="notebook-download"><a class="reference external" href="index.zip">Download this notebook (.ipynb + data files)</a></p>
 <section class="tex2jax_ignore mathjax_ignore" id="hubbard-model-with-t">
-<h1><span class="section-number">7. </span>Hubbard Model with <span class="math notranslate nohighlight">\(t'\)</span><a class="headerlink" href="#hubbard-model-with-t" title="Link to this heading">#</a></h1>
+<span id="hubbard-model-with-"></span><h1><span class="section-number">7. </span>Hubbard Model with <span class="math notranslate nohighlight">\(t'\)</span><a class="headerlink" href="#hubbard-model-with-t" title="Link to this heading">#</a></h1>
 <p>Author: Kyle Eskridge</p>
 <p>In this tutorial, we will perform AFQMC calculations for the Hubbard model with <span class="math notranslate nohighlight">\(t'\)</span> on
 a 4×8 lattice.
 The Hamiltonian is given by,
 <div class="math notranslate nohighlight">
-\[
-\hat{H} = -t \sum_{\langle i,j\rangle,\sigma} \left(\hat{c}^\dagger_{i\sigma} \hat{c}_{j\sigma} + \mathrm{h.c.}\right) - t' \sum_{\langle\langle i,j\rangle\rangle,\sigma} \left(\hat{c}^\dagger_{i\sigma} \hat{c}_{j\sigma} + \mathrm{h.c.}\right) + U \sum_{i} \hat{n}_{i\uparrow} \hat{n}_{i\downarrow},
-\]</div>
+\[\hat{H} = -t \sum_{\langle i,j\rangle,\sigma} \left(\hat{c}^\dagger_{i\sigma} \hat{c}_{j\sigma} + \mathrm{h.c.}\right) - t' \sum_{\langle\langle i,j\rangle\rangle,\sigma} \left(\hat{c}^\dagger_{i\sigma} \hat{c}_{j\sigma} + \mathrm{h.c.}\right) + U \sum_{i} \hat{n}_{i\uparrow} \hat{n}_{i\downarrow},\]</div>
 
 where <span class="math notranslate nohighlight">\(\langle i,j\rangle\)</span> and <span class="math notranslate nohighlight">\(\langle\langle i,j\rangle\rangle\)</span> sum over the nearest- and next-nearest-neighbor bonds.
 We will use the DMRG and AFQMC results of reference [1] for this system as reference data throughout
@@ -488,7 +486,7 @@ with <span class="math notranslate nohighlight">\(N_\uparrow = N_\downarrow = 16
 <li><p>https://journals.aps.org/prresearch/abstract/10.1103/PhysRevResearch.3.013065</p></li>
 </ol>
 <section id="setup-make-a-lattice">
-<h2><span class="section-number">7.1. </span>Setup - Make a Lattice<a class="headerlink" href="#setup-make-a-lattice" title="Link to this heading">#</a></h2>
+<span id="setup---make-a-lattice"></span><h2><span class="section-number">7.1. </span>Setup - Make a Lattice<a class="headerlink" href="#setup-make-a-lattice" title="Link to this heading">#</a></h2>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># create scratch directory in notebook path</span>
@@ -507,7 +505,7 @@ with <span class="math notranslate nohighlight">\(N_\uparrow = N_\downarrow = 16
 </div>
 </section>
 <section id="setup-make-the-hamiltonian">
-<h2><span class="section-number">7.2. </span>Setup - Make the Hamiltonian<a class="headerlink" href="#setup-make-the-hamiltonian" title="Link to this heading">#</a></h2>
+<span id="setup---make-the-hamiltonian"></span><h2><span class="section-number">7.2. </span>Setup - Make the Hamiltonian<a class="headerlink" href="#setup-make-the-hamiltonian" title="Link to this heading">#</a></h2>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">safiretools</span><span class="w"> </span><span class="kn">import</span> <span class="n">LatticeHamiltonian</span><span class="p">,</span> <span class="n">PinningField</span>
@@ -526,7 +524,7 @@ with <span class="math notranslate nohighlight">\(N_\uparrow = N_\downarrow = 16
 </div>
 </section>
 <section id="setup-trial-wavefunction">
-<h2><span class="section-number">7.3. </span>Setup - Trial Wavefunction<a class="headerlink" href="#setup-trial-wavefunction" title="Link to this heading">#</a></h2>
+<span id="setup---trial-wavefunction"></span><h2><span class="section-number">7.3. </span>Setup - Trial Wavefunction<a class="headerlink" href="#setup-trial-wavefunction" title="Link to this heading">#</a></h2>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># First, let's compute the free-electron trial wavefunction</span>
@@ -586,7 +584,7 @@ with <span class="math notranslate nohighlight">\(N_\uparrow = N_\downarrow = 16
 </div>
 </section>
 <section id="setup-write-a-safire-input-file">
-<h2><span class="section-number">7.4. </span>Setup - Write a SAFIRE Input File<a class="headerlink" href="#setup-write-a-safire-input-file" title="Link to this heading">#</a></h2>
+<span id="setup---write-a-safire-input-file"></span><h2><span class="section-number">7.4. </span>Setup - Write a SAFIRE Input File<a class="headerlink" href="#setup-write-a-safire-input-file" title="Link to this heading">#</a></h2>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># make a JSON job file</span>
@@ -635,7 +633,7 @@ with <span class="math notranslate nohighlight">\(N_\uparrow = N_\downarrow = 16
 </section>
 </section>
 <section id="analysis-compute-the-afqmc-energy">
-<h2><span class="section-number">7.5. </span>Analysis - Compute the AFQMC Energy<a class="headerlink" href="#analysis-compute-the-afqmc-energy" title="Link to this heading">#</a></h2>
+<span id="analysis---compute-the-afqmc-energy"></span><h2><span class="section-number">7.5. </span>Analysis - Compute the AFQMC Energy<a class="headerlink" href="#analysis-compute-the-afqmc-energy" title="Link to this heading">#</a></h2>
 <p>We compare the AFQMC energy to the value <span class="math notranslate nohighlight">\(-27.271(1)\)</span> from reference [1].</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -653,7 +651,7 @@ with <span class="math notranslate nohighlight">\(N_\uparrow = N_\downarrow = 16
 </div>
 </section>
 <section id="analysis-compute-the-average-one-body-reduced-density-matrix">
-<h2><span class="section-number">7.6. </span>Analysis - Compute the Average One-Body Reduced Density Matrix<a class="headerlink" href="#analysis-compute-the-average-one-body-reduced-density-matrix" title="Link to this heading">#</a></h2>
+<span id="analysis---compute-the-average-one-body-reduced-density-matrix"></span><h2><span class="section-number">7.6. </span>Analysis - Compute the Average One-Body Reduced Density Matrix<a class="headerlink" href="#analysis-compute-the-average-one-body-reduced-density-matrix" title="Link to this heading">#</a></h2>
 <p>To check for convergence here, we will compute the spin density from the back-propagated one-body reduced density matrix for each back-propagation length <span class="math notranslate nohighlight">\(m_\mathrm{BP}\)</span> saved in the
 output HDF5 file, and plot it along a line cut of the lattice for each <span class="math notranslate nohighlight">\(m_\mathrm{BP}\)</span>.
 We should see the density matrix converge for some value of <span class="math notranslate nohighlight">\(m_\mathrm{BP}\)</span>.</p>

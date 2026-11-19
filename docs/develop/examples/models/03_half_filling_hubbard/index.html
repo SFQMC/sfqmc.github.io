@@ -539,13 +539,11 @@ DOI: https://doi.org/10.1103/PhysRevB.94.085103</p>
 </div>
 <p>The Hamiltonian will be</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{aligned}
+\[\begin{split}\begin{aligned}
 H &amp;= H_t + H_U \\
 H_t &amp;= -t \sum_{\langle i j\rangle \sigma} \left(c^\dagger_{i\sigma} c_{j\sigma} + \mathrm{h.c.}\right) \\
 H_U &amp;= U\sum_i n_{i\uparrow}n_{i\downarrow}
-\end{aligned}
-\end{split}\]</div>
+\end{aligned}\end{split}\]</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">safiretools</span><span class="w"> </span><span class="kn">import</span> <span class="n">LatticeHamiltonian</span>
@@ -578,9 +576,7 @@ H_U &amp;= U\sum_i n_{i\uparrow}n_{i\downarrow}
 <h2><span class="section-number">3.3. </span>GHF Trial<a class="headerlink" href="#ghf-trial" title="Link to this heading">#</a></h2>
 <p>Because of the open shell at half filling, we’ll follow Ref. [1] and use a GHF trial with AFM constrained to the X-Y plane (Eq. 14),</p>
 <div class="math notranslate nohighlight">
-\[
-H_\mathrm{GHF} = -t\sum_{\langle ij\rangle \sigma} \left(c^\dagger_{i\sigma}c_{j\sigma} + \text{h.c.}\right) + \sum_{i} \left(M_i c^\dagger_{i\uparrow}c_{i\downarrow} + \text{h.c.}\right),
-\]</div>
+\[H_\mathrm{GHF} = -t\sum_{\langle ij\rangle \sigma} \left(c^\dagger_{i\sigma}c_{j\sigma} + \text{h.c.}\right) + \sum_{i} \left(M_i c^\dagger_{i\uparrow}c_{i\downarrow} + \text{h.c.}\right),\]</div>
 <p>where <span class="math notranslate nohighlight">\(M_i= (-1)^i\Delta_i\)</span>.</p>
 <section id="aside-custom-hartree-fock-solver">
 <h3><span class="section-number">3.3.1. </span>Aside: Custom Hartree-Fock Solver<a class="headerlink" href="#aside-custom-hartree-fock-solver" title="Link to this heading">#</a></h3>

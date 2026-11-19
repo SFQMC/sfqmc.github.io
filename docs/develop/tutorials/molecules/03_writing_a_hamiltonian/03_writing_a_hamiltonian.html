@@ -518,9 +518,7 @@ from RHF as a basis.</p>
 <p>We are often interested in the electronic ground state of the Born-Oppenheimer Hamiltonian, which is given in first quantization
 by
 <div class="math notranslate nohighlight">
-\[
-H_\mathrm{Born-Oppenheimer} = \sum_i^{N_\mathrm{e}}\left( -\frac{1}{2} \nabla^2_i - \sum_A^{N_\mathrm{atom}} \frac{Z_A}{ | \vec{R}_A - \vec{r}_i | } \right) + \frac{1}{2} \sum^{N_\mathrm{e}}_{i \neq j} \frac{1}{|\vec{r}_i - \vec{r}_j|} + \frac{1}{2}\sum_{A \neq B}^{N_\mathrm{atom}} \frac{Z_A Z_B}{| \vec{R}_A - \vec{R}_B |},
-\]</div>
+\[H_\mathrm{Born-Oppenheimer} = \sum_i^{N_\mathrm{e}}\left( -\frac{1}{2} \nabla^2_i - \sum_A^{N_\mathrm{atom}} \frac{Z_A}{ | \vec{R}_A - \vec{r}_i | } \right) + \frac{1}{2} \sum^{N_\mathrm{e}}_{i \neq j} \frac{1}{|\vec{r}_i - \vec{r}_j|} + \frac{1}{2}\sum_{A \neq B}^{N_\mathrm{atom}} \frac{Z_A Z_B}{| \vec{R}_A - \vec{R}_B |},\]</div>
 
 where
 <span class="math notranslate nohighlight">\(N_\mathrm{e}\)</span> is the number of electrons,
@@ -533,28 +531,20 @@ In second quantization, we express the Hamiltonian in terms of electronic creati
 of the chosen basis set <span class="math notranslate nohighlight">\(\{ \phi_p(\vec{r})\}\)</span>.
 The Hamiltonian takes the form (see <a class="reference internal" href="../../../user_manual/hamiltonians.html#hamiltonian-classes"><span class="std std-ref">Hamiltonian Files</span></a>)
 <div class="math notranslate nohighlight">
-\[
-\hat{H} = E_0 + \sum_{pq\sigma} h_{pq} \hat{c}^\dagger_{p\sigma}\hat{c}_{q\sigma} + \frac{1}{2}\sum_{pqrs\sigma\sigma'} v_{pqrs} \hat{c}^\dagger_{p\sigma} \hat{c}^\dagger_{q\sigma'} \hat{c}_{s\sigma'} \hat{c}_{r\sigma},
-\]</div>
+\[\hat{H} = E_0 + \sum_{pq\sigma} h_{pq} \hat{c}^\dagger_{p\sigma}\hat{c}_{q\sigma} + \frac{1}{2}\sum_{pqrs\sigma\sigma'} v_{pqrs} \hat{c}^\dagger_{p\sigma} \hat{c}^\dagger_{q\sigma'} \hat{c}_{s\sigma'} \hat{c}_{r\sigma},\]</div>
 
 where
 <div class="math notranslate nohighlight">
-\[
-E_0 = \frac{1}{2}\sum_{A \neq B}^{N_\mathrm{atom}} \frac{Z_A Z_B}{| \vec{R}_A - \vec{R}_B |}
-\]</div>
+\[E_0 = \frac{1}{2}\sum_{A \neq B}^{N_\mathrm{atom}} \frac{Z_A Z_B}{| \vec{R}_A - \vec{R}_B |}\]</div>
 
 is the constant nuclear repulsion energy,
 <div class="math notranslate nohighlight">
-\[
-h_{pq} = \int d\vec{r}\, \phi^*_p(\vec{r}) \left( -\frac{1}{2} \nabla^2 - \sum_A^{N_\mathrm{atom}} \frac{Z_A}{ | \vec{R}_A - \vec{r} | } \right) \phi_q(\vec{r})
-\]</div>
+\[h_{pq} = \int d\vec{r}\, \phi^*_p(\vec{r}) \left( -\frac{1}{2} \nabla^2 - \sum_A^{N_\mathrm{atom}} \frac{Z_A}{ | \vec{R}_A - \vec{r} | } \right) \phi_q(\vec{r})\]</div>
 
 contains the kinetic energy and the electron-nucleus attraction,
 and
 <div class="math notranslate nohighlight">
-\[
-v_{pqrs} = (pr|qs) = \int \int d\vec{r}\, d\vec{r}'\, \phi^*_p(\vec{r}) \phi_r(\vec{r}) \frac{1}{|\vec{r} - \vec{r}'|} \phi^*_q(\vec{r}') \phi_s(\vec{r}')
-\]</div>
+\[v_{pqrs} = (pr|qs) = \int \int d\vec{r}\, d\vec{r}'\, \phi^*_p(\vec{r}) \phi_r(\vec{r}) \frac{1}{|\vec{r} - \vec{r}'|} \phi^*_q(\vec{r}') \phi_s(\vec{r}')\]</div>
 
 is the electron-electron Coulomb interaction, written as <span class="math notranslate nohighlight">\((pr|qs)\)</span> in chemists’ notation.
 The Born-Oppenheimer Hamiltonian does not act on spin, so <span class="math notranslate nohighlight">\(h_{pq}\)</span> and <span class="math notranslate nohighlight">\(v_{pqrs}\)</span> carry none of the spin indices <span class="math notranslate nohighlight">\(\sigma\sigma'\)</span> of the general form.</p>
@@ -616,9 +606,7 @@ bond length of <span class="math notranslate nohighlight">\(\delta_\mathrm{H-H} 
 <p><code class="docutils literal notranslate"><span class="pre">safiretools</span></code> provides Hamiltonian classes that <code class="docutils literal notranslate"><span class="pre">write_jobfile</span></code> writes into an HDF5 file that can be read by the SAFIRE executable.
 AFQMC uses a factorized form of the electron-electron interaction tensor,</p>
 <div class="math notranslate nohighlight">
-\[
-v_{pqrs} = V_{(pr),(sq)} \approx \sum_n^{N_\mathrm{chol}} L_{pr,n} L^{*}_{sq,n}.
-\]</div>
+\[v_{pqrs} = V_{(pr),(sq)} \approx \sum_n^{N_\mathrm{chol}} L_{pr,n} L^{*}_{sq,n}.\]</div>
 <p>Any decomposition of this form can be used in AFQMC.
 Density-fitting integrals, for example, can be written in this form.
 A typical strategy in the AFQMC literature is to perform a Cholesky decomposition of the super-matrix <span class="math notranslate nohighlight">\(V_{(pr),(sq)}\)</span>

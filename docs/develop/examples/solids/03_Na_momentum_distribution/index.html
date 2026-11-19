@@ -486,9 +486,7 @@ which fill the free-electron shells 1 + 6 + 12 + 8 per spin exactly.</p>
 Expanding each orbital in plane waves, <span class="math notranslate nohighlight">\(\psi_{i\mathbf{k}}(\mathbf{r}) \propto \sum_\mathbf{G} c_{i\mathbf{k}}(\mathbf{G})\, e^{i(\mathbf{k}+\mathbf{G})\cdot\mathbf{r}}\)</span>,
 gives the occupation of momentum <span class="math notranslate nohighlight">\(\mathbf{q} = \mathbf{k}+\mathbf{G}\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[
-n(\mathbf{k}+\mathbf{G}) = \sum_{ij} c^*_{i\mathbf{k}}(\mathbf{G})\, \rho_{ij}(\mathbf{k})\, c_{j\mathbf{k}}(\mathbf{G}).
-\]</div>
+\[n(\mathbf{k}+\mathbf{G}) = \sum_{ij} c^*_{i\mathbf{k}}(\mathbf{G})\, \rho_{ij}(\mathbf{k})\, c_{j\mathbf{k}}(\mathbf{G}).\]</div>
 <p>The density matrix does not commute with the Hamiltonian, so we use the back-propagated estimator
 (see <a class="reference internal" href="../../../tutorials/solids/04_computing_observables/04_computing_observables.html"><span class="doc">Computing General Observables</span></a>).
 The plane-wave coefficients come from the QE wavefunction files, and <code class="docutils literal notranslate"><span class="pre">files/nq_tools.py</span></code> does the unfolding.</p>
@@ -532,7 +530,7 @@ CoQuí and SAFIRE executables.</p>
 </div>
 </section>
 <section id="step-2-hamiltonian-and-trial-wavefunction-with-coqui">
-<h2><span class="section-number">3.4. </span>Step 2: Hamiltonian and Trial Wavefunction with CoQuí<a class="headerlink" href="#step-2-hamiltonian-and-trial-wavefunction-with-coqui" title="Link to this heading">#</a></h2>
+<span id="step-2-hamiltonian-and-trial-wavefunction-with-coquí"></span><h2><span class="section-number">3.4. </span>Step 2: Hamiltonian and Trial Wavefunction with CoQuí<a class="headerlink" href="#step-2-hamiltonian-and-trial-wavefunction-with-coqui" title="Link to this heading">#</a></h2>
 <p>CoQuí writes the Hamiltonian in the basis of the lowest 19 bands per k (513 orbitals), with Cholesky-decomposed
 two-electron integrals, and the Kohn-Sham determinant as the trial wavefunction.
 19 bands reach about 19 eV above the Fermi energy without splitting a degenerate level.</p>

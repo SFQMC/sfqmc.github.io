@@ -472,20 +472,14 @@ at half filling.
 We will use a trial wavefunction consisting of two Slater determinants.
 Specifically, we will use</p>
 <div class="math notranslate nohighlight">
-\[
-| \Psi_\mathrm{T} \rangle = |\Phi_{0}\rangle + |\Phi_{1}\rangle
-\]</div>
+\[| \Psi_\mathrm{T} \rangle = |\Phi_{0}\rangle + |\Phi_{1}\rangle\]</div>
 <p>where</p>
 <div class="math notranslate nohighlight">
-\[
-|\Phi_{0}\rangle = |\Phi^\mathrm{UHF}\rangle = |\Phi^{\uparrow}\rangle \otimes |\Phi^{\downarrow}\rangle
-\]</div>
+\[|\Phi_{0}\rangle = |\Phi^\mathrm{UHF}\rangle = |\Phi^{\uparrow}\rangle \otimes |\Phi^{\downarrow}\rangle\]</div>
 <p>is the UHF ground state
 and <span class="math notranslate nohighlight">\(|\Phi_{1}\rangle\)</span> is the spin-reversed UHF ground state,</p>
 <div class="math notranslate nohighlight">
-\[
-|\Phi_{1}\rangle = |\Phi^{\downarrow}\rangle \otimes |\Phi^{\uparrow}\rangle.
-\]</div>
+\[|\Phi_{1}\rangle = |\Phi^{\downarrow}\rangle \otimes |\Phi^{\uparrow}\rangle.\]</div>
 <p>Since the Hamiltonian is spin-independent, <span class="math notranslate nohighlight">\(|\Phi_{1}\rangle\)</span> has the same energy as the UHF ground state <span class="math notranslate nohighlight">\(|\Phi_{0}\rangle\)</span>.
 Their superposition restores the spin-flip symmetry that the UHF solution breaks, and in general its energy differs from the UHF energy.</p>
 <div class="cell docutils container">
@@ -555,22 +549,18 @@ For a way to tune <span class="math notranslate nohighlight">\(U_\mathrm{eff}\)<
 <p>A trial wavefunction can be written to SAFIRE’s HDF5 format by building a <code class="docutils literal notranslate"><span class="pre">NOMSDWavefunction</span></code> from <code class="docutils literal notranslate"><span class="pre">safiretools</span></code> and calling its <code class="docutils literal notranslate"><span class="pre">to_hdf5()</span></code> method.
 In general, the trial wavefunction in AFQMC is a linear combination of Slater determinants,</p>
 <div class="math notranslate nohighlight">
-\[
-|\Psi_\mathrm{T} \rangle = \sum^{N_\mathrm{det}}_n C_n | \Phi_n \rangle,
-\]</div>
+\[|\Psi_\mathrm{T} \rangle = \sum^{N_\mathrm{det}}_n C_n | \Phi_n \rangle,\]</div>
 <p>where <span class="math notranslate nohighlight">\(C_n\)</span> are complex-valued coefficients,
 and <span class="math notranslate nohighlight">\(|\Phi_n\rangle\)</span> are Slater determinants which are not necessarily
 orthogonal to each other.
 Here, we will specify Slater determinants as Slater matrices</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-\Phi = \begin{bmatrix}
+\[\begin{split}\Phi = \begin{bmatrix}
     \Phi_{0,0} &amp; \Phi_{0,1} &amp; \dots  &amp; \Phi_{0,N-1} \\
     \Phi_{1,0} &amp; \Phi_{1,1} &amp; \dots  &amp; \Phi_{1,N-1} \\
     \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
     \Phi_{M-1,0} &amp; \Phi_{M-1,1} &amp; \dots  &amp; \Phi_{M-1,N-1}
-\end{bmatrix},
-\end{split}\]</div>
+\end{bmatrix},\end{split}\]</div>
 <p>where the row index <span class="math notranslate nohighlight">\(i\)</span> of <span class="math notranslate nohighlight">\(\Phi_{ip}\)</span> is the basis index, the column index <span class="math notranslate nohighlight">\(p\)</span> is the electron index, and
 <span class="math notranslate nohighlight">\(M,N\)</span> are the number of basis functions and electrons, respectively.
 <b>
